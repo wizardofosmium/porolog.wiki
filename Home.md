@@ -1,4 +1,4 @@
-![Porolog](https://repository-images.githubusercontent.com/131847563/b3754100-636a-11e9-995b-20d409b992c9)
+<img src="https://repository-images.githubusercontent.com/131847563/b3754100-636a-11e9-995b-20d409b992c9" width="480" height="240" />
 
 [Porolog Wiki](./Porolog-Wiki)
 
