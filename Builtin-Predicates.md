@@ -258,5 +258,28 @@ L --> [_, _, _, X, ...]
 ```
 
 ## append(front, back, front_back)
+
+Succeeds when the `front` list appended with the `back` list equals the `front_back` list.
+Any variables are instantiated to satisfy this condition.
+It fails when the lists are not equal.
+
+If there are multiple ways to satisfy the condition, each solution is successively instantiated on backtracking.
+For example,
+```ruby
+append(:M, :L, [1,2,3,4,5])
+```
+produces
+```
+M --> [],              L --> [1, 2, 3, 4, 5]
+M --> [1],             L --> [2, 3, 4, 5]
+M --> [1, 2],          L --> [3, 4, 5]
+M --> [1, 2, 3],       L --> [4, 5]
+M --> [1, 2, 3, 4],    L --> [5]
+M --> [1, 2, 3, 4, 5], L --> []
+```
+
+`append()` also binds `front`, `back`, and `front_back` so that if they are instantiated later, they will still
+obey the append condition.
+
 ## permutation(list1, list2)
 ## reverse(list1, list2)
