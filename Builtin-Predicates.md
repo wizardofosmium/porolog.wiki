@@ -282,4 +282,24 @@ M --> [1, 2, 3, 4, 5], L --> []
 obey the append condition.
 
 ## permutation(list1, list2)
+
+Succeeds when the list arguments are a permutation of each other.
+Embedded and direct variables will be instantiated to satisfy the condition.
+Where there are multiple possible instantiations, each will be successively instantiated on backtracking.
+For example,
+```ruby
+permutation([:A, 2, 1, 4], [1, 2, :C, 4])
+```
+produces
+```ruby
+A --> 1,   C --> 1
+A --> 2,   C --> 2
+A --> nil, C --> nil
+A --> 4,   C --> 4
+```
+Note: `nil` indicates an uninstantiated variable.
+
 ## reverse(list1, list2)
+
+Succeeds when the list arguments are the reverse of each other.
+Embedded and direct variables will be instantiated to satisfy the condition.
