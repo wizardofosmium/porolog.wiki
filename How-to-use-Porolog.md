@@ -8,7 +8,7 @@ Global logic engine
 
 No namespace polution
 
-[Custom Predicates](../Custom-Predicates)
+[Custom Predicates](./Custom-Predicates)
 
 Working with Hashes
 
