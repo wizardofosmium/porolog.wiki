@@ -6,10 +6,12 @@ Interactive solutions (like Prolog's ;)
 
 Global logic engine
 
-No namespace polution
+No namespace pollution (members instead of methods)
+
+Using the same predicate across class without a global engine
+
+Same predicate name but different rules and encapsulated in separate classes
 
 [Custom Predicates](./Custom-Predicates)
 
 Working with Hashes
-
-Same predicate name but different rules and encapsulated in separate classes
