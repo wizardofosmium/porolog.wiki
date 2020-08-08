@@ -1,11 +1,11 @@
 # Custom Predicates
 
 The aim of Porolog is not to provide an interface _to_ a Prolog instance but rather
-to provide the power of declarative logic to Ruby as though it were a part of Ruby,
+to provide the power _of_ declarative logic to Ruby as though it were a part of Ruby,
 and thus allow intermixing of declarative logic in the same way that functional
 programming can be intermixed in Ruby.
 
-Tyere are three main levels of adding Ruby into the logic:
+There are three main levels of adding Ruby into the logic:
 
 * in an `is` predicate call,
 * in a `ruby` predicate call, and
