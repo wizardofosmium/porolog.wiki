@@ -1,6 +1,6 @@
 # How to use Porolog
 
-[In a simple batch file](../In-a-simple-batch-file)
+[In a simple batch file](./In-a-simple-batch-file)
 
 Interactive solutions (like Prolog's ;)
 
