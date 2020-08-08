@@ -83,6 +83,8 @@ module Porolog
 end
 ```
 
+### Quadratic Solver
+
 This is an example of using the quadratic equation as a custom builtin.
 
 ```ruby
@@ -149,4 +151,57 @@ puts use_quadratic(1, 2, 4, 2).solve.inspect
 puts use_quadratic(3, 1, 1, -12).solve.inspect
 
 puts positive_solutions(:X, 1, 1, -12).solve.inspect
+```
+
+### Combinations
+
+This is an example of defining a custom builtin predicate, similar to `permutation`
+that returns combinations instead of permutations.
+
+```ruby
+require 'porolog'
+
+include Porolog
+
+module Porolog
+  class Predicate
+    module Builtin
+      def combination(goal, block, list, size, combination)
+        list = list.value.value
+        size = size.value.value
+        
+        return false unless list.type == :array
+        return false unless size.is_a?(Integer)
+        return false unless combination.type == :variable
+        
+        satisfied = false
+        
+        list.combination(size).each do |array|
+          instantiation = combination.instantiate(array)
+          instantiation && block.call(goal) && (satisfied = true)
+          instantiation&.remove
+          return satisfied if goal.terminated?
+        end
+        
+        satisfied
+      end
+    end
+  end
+end
+
+builtin :combination, :length, :between
+predicate :use_combination, :subset
+
+use_combination(:List, :Size, :Combination) << [
+  combination(:List, :Size, :Combination)
+]
+
+subset(:Subset, :Set) << [
+  length(:Set, :Size),
+  between(:Subset_size, 0, :Size),
+  combination(:Set, :Subset_size, :Subset)
+]
+
+puts use_combination([1,2,3,4,5], 3, :C).solve.inspect
+puts subset(:Subset, [1,2,3,4,5]).solve.inspect
 ```
