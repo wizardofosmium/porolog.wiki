@@ -6,7 +6,7 @@ Interactive solutions (like Prolog's ;)
 
 Global logic engine
 
-No namespace pollution (members instead of methods)
+[No namespace pollution (members instead of methods)](./No-namespace-pollution)
 
 Using the same predicate across class without a global engine
 
